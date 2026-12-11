@@ -10,7 +10,7 @@
         <div class="col-md-4">
             <div class="bg-light rounded p-4 h-100 d-flex flex-column shadow-sm">
 
-                <img src="{{ asset('storage/mobil/' . $mobil->Foto) }}"
+                <img src="{{ $mobil->foto_url }}"
                      class="img-fluid rounded mb-3"
                      style="height:200px; width:100%; object-fit:cover;"
                      alt="{{ $mobil->Merk }}">

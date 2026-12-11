@@ -92,7 +92,7 @@
         <div class="col-xl-5">
             <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
                 @if(!$isShowPayment)
-                    <img src="{{ asset('storage/mobil/' . $mobil->Foto) }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    <img src="{{ $mobil->foto_url }}" class="card-img-top" style="height: 250px; object-fit: cover;">
                     <div class="card-body bg-light p-4">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <h4 class="card-title mb-0 fw-bold">{{ $mobil->Merk }}</h4>

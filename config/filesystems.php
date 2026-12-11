@@ -14,6 +14,7 @@ return [
     */
 
     'default' => env('FILESYSTEM_DISK', 'local'),
+    'mobil_disk' => env('MOBIL_DISK', 'public'),
 
     /*
     |--------------------------------------------------------------------------

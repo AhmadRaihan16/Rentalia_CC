@@ -40,7 +40,7 @@
                                     <td>{{ $data->Kapasitas }}</td>
                                     <td>@rupiah($data->Harga)</td>
                                     <td>
-                                        <img src="{{ asset('storage/mobil/' . $data->Foto) }}"
+                                        <img src="{{ $data->foto_url }}"
                                              style="width:80px" class="rounded shadow">
                                     </td>
                                     <td>

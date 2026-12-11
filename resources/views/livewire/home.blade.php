@@ -19,7 +19,7 @@
                         @foreach($searchResults as $m)
                             <button wire:click="$set('search', '{{ $m->Merk }}')" 
                                     class="list-group-item list-group-item-action border-0 d-flex align-items-center py-2 text-start">
-                                <img src="{{ asset('storage/mobil/' . $m->Foto) }}" width="40" height="30" class="rounded me-3" style="object-fit: cover;">
+                                <img src="{{ $m->foto_url }}" width="40" height="30" class="rounded me-3" style="object-fit: cover;">
                                 <div>
                                     <div class="small fw-bold text-dark mb-0">{{ $m->Merk }}</div>
                                     <div class="fw-bold" style="font-size: 10px; color: #2563eb;">Rp {{ number_format($m->Harga, 0, ',', '.') }}</div>
@@ -35,11 +35,11 @@
         <div class="row g-0 mb-5">
             <div class="col-12">
                 <div class="position-relative overflow-hidden w-100" 
-                     style="background: #0f172a; min-height: 400px; margin-top: -15px;">
-                    <div class="position-absolute w-100 h-100" style="background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.15) 0%, transparent 50%); z-index: 1;"></div>
-                    <div class="container">
-                        <div class="row align-items-center" style="min-height: 400px;">
-                            <div class="col-lg-6 text-white position-relative" style="z-index: 5;">
+                     style="background: linear-gradient(135deg, #0f172a 0%, #162447 100%); min-height: 420px; margin-top: 44px; border-radius: 36px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);">
+                    <div class="position-absolute w-100 h-100" style="background: radial-gradient(circle at 12% 20%, rgba(37, 99, 235, 0.18) 0%, transparent 55%); z-index: 1;"></div>
+                    <div class="px-4 px-lg-5" style="padding-top: 3rem; padding-bottom: 5rem;">
+                        <div class="row align-items-center g-4" style="min-height: 310px;">
+                            <div class="col-lg-6 ps-lg-3 text-white position-relative" style="z-index: 5;">
                                 <span class="badge rounded-pill mb-3 px-3 py-2 text-uppercase" 
                                       style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); letter-spacing: 2px; font-size: 0.65rem; color: #60a5fa;">
                                     @auth Welcome Back @else Luxury Rental Experience @endauth
@@ -68,9 +68,9 @@
                                     </div>
                                 @endguest
                             </div>
-                            <div class="col-lg-6 d-none d-lg-block text-end position-relative">
-                                <img src="{{ asset('storage/mobil/banner.png') }}" 
-                                     style="width: 100%; max-width: 600px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); z-index: 10; position: relative;">
+                            <div class="col-lg-6 d-none d-lg-block text-center text-lg-end pe-lg-2 position-relative">
+                                <img src="{{ asset('img/banner.png') }}" 
+                                     style="width: 100%; max-width: 580px; filter: drop-shadow(0 20px 35px rgba(0,0,0,0.55)); z-index: 10; position: relative;">
                             </div>
                         </div>
                     </div>
@@ -78,9 +78,9 @@
             </div>
         </div> 
         <div class="px-4" id="katalog">
-            <div class="row mb-5 g-3 align-items-end justify-content-center" style="margin-top: -50px; position: relative; z-index: 20;">
+            <div class="row mb-5 g-3 align-items-end justify-content-center" style="margin-top: -55px; position: relative; z-index: 20;">
                 <div class="col-md-10">
-                    <div class="bg-white p-4 rounded-4 shadow-lg border-0">
+                    <div class="bg-white p-4 shadow-lg border-0" style="border-radius: 30px;">
                         <div class="row g-3">
                             <div class="col-md-4 border-end">
                                 <label class="small text-muted fw-bold mb-2 text-uppercase">
@@ -129,7 +129,7 @@
                         <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden card-hover">
                             <div class="position-relative">
                                 <div style="height: 180px; width: 100%; overflow: hidden; background-color: #f8f9fa;">
-                                    <img src="{{ asset('storage/mobil/' . $mobil->Foto) }}" class="w-100 h-100" style="object-fit: contain;">
+                                    <img src="{{ $mobil->foto_url }}" class="w-100 h-100" style="object-fit: contain;">
                                 </div>
                                 <span class="position-absolute top-0 end-0 m-3 badge rounded-pill bg-white text-dark shadow-sm px-3 py-2 small fw-bold">
                                     {{ $mobil->Jenis }}

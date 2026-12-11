@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Mobil;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithoutUrlPagination;
@@ -52,7 +53,7 @@ class MobilComponent extends Component
             'Foto.image' => 'Foto harus format image!'
         ]);
 
-        $this->Foto->storeAs('mobil', $this->Foto->hashName(), 'public');
+        $this->Foto->storeAs('mobil', $this->Foto->hashName(), $this->mobilDisk());
         Mobil::create([
             'user_id' => auth()->user()->id,
             'Plat_nomor' => $this->Plat_nomor,
@@ -94,11 +95,9 @@ class MobilComponent extends Component
                 'Harga' => $this->Harga,
             ]);
         } else {
-            if (file_exists(public_path('storage/mobil/' . $Mobil->Foto))) {
-                unlink(public_path('storage/mobil/' . $Mobil->Foto));
-            }
-            
-            $this->Foto->storeAs('mobil', $this->Foto->hashName(), 'public');
+            $this->deleteFoto($Mobil->Foto);
+
+            $this->Foto->storeAs('mobil', $this->Foto->hashName(), $this->mobilDisk());
             $Mobil->update([
                 'user_id' => auth()->user()->id,
                 'Plat_nomor' => $this->Plat_nomor,
@@ -119,11 +118,26 @@ class MobilComponent extends Component
     public function destroy($id)
     {
         $Mobil=Mobil::find($id);
-        if (file_exists(public_path('storage/mobil/' . $Mobil->Foto))) {
-            unlink(public_path('storage/mobil/' . $Mobil->Foto));
-        }
+        $this->deleteFoto($Mobil?->Foto);
         $Mobil->delete();
         session()->flash('success', 'Behasil Dihapus!');
         $this->reset();
+    }
+
+    private function mobilDisk(): string
+    {
+        return config('filesystems.mobil_disk', 'public');
+    }
+
+    private function deleteFoto(?string $foto): void
+    {
+        if (! $foto) {
+            return;
+        }
+
+        $disk = Storage::disk($this->mobilDisk());
+        if ($disk->exists('mobil/' . $foto)) {
+            $disk->delete('mobil/' . $foto);
+        }
     }
 }

@@ -9,7 +9,7 @@
                         @if($Foto && !is_string($Foto))
                             <img src="{{ $Foto->temporaryUrl() }}" class="img-fluid rounded shadow-sm" style="max-height: 150px; border: 2px solid #0d6efd;">
                         @elseif($data_lama_foto)
-                            <img src="{{ asset('storage/mobil/'. $data_lama_foto) }}" class="img-fluid rounded shadow-sm" style="max-height: 150px;">
+                            <img src="{{ \App\Models\Mobil::fotoUrl($data_lama_foto) }}" class="img-fluid rounded shadow-sm" style="max-height: 150px;">
                         @else
                             <div class="py-3 bg-white border rounded small text-muted">Tidak ada foto</div>
                         @endif
