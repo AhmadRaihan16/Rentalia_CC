@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use App\Models\Mobil;
 use App\Models\Transaksi;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 
@@ -92,9 +93,12 @@ class TransaksiComponent extends Component
                     ]);
                 })
                 ->orWhere(function ($q) use ($tglMulaiBaru, $tglSelesaiBaru) {
-                    $q->whereRaw("DATE_ADD(Tanggal_pesan, INTERVAL (Lama_sewa - 1) DAY) BETWEEN ? AND ?", [
-                        $tglMulaiBaru->toDateString(), 
-                        $tglSelesaiBaru->toDateString()
+                    $endDateExpr = DB::connection()->getDriverName() === 'sqlsrv'
+                        ? 'DATEADD(day, Lama_sewa - 1, Tanggal_pesan)'
+                        : 'DATE_ADD(Tanggal_pesan, INTERVAL (Lama_sewa - 1) DAY)';
+                    $q->whereRaw("{$endDateExpr} BETWEEN ? AND ?", [
+                        $tglMulaiBaru->toDateString(),
+                        $tglSelesaiBaru->toDateString(),
                     ]);
                 });
             })
