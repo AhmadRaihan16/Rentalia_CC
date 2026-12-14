@@ -16,17 +16,34 @@ class Mobil extends Model
     protected $ID='id';
     protected $fillable=['id', 'user_id', 'Plat_nomor', 'Merk', 'Jenis', 'Kapasitas', 'Harga', 'Foto', 'Status'];
 
+    public static function fotoDisk(): string
+    {
+        return config('filesystems.mobil_disk', 'public');
+    }
+
     public static function fotoUrl(?string $foto): string
     {
         if (! $foto) {
             return '';
         }
 
-        $disk = config('filesystems.mobil_disk', 'public');
+        $disk = self::fotoDisk();
 
         return $disk === 'public'
             ? asset('storage/mobil/' . $foto)
             : Storage::disk($disk)->url('mobil/' . $foto);
+    }
+
+    public static function deleteFoto(?string $foto): void
+    {
+        if (! $foto) {
+            return;
+        }
+
+        $storage = Storage::disk(self::fotoDisk());
+        if ($storage->exists('mobil/' . $foto)) {
+            $storage->delete('mobil/' . $foto);
+        }
     }
 
     public function getFotoUrlAttribute(): string

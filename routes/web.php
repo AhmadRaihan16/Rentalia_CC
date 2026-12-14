@@ -38,6 +38,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/dashboard', [HomeController::class, 'index'])
         ->name('admin.dashboard');
     Route::get('mobil', [MobilController::class, 'index'])->name('mobil');
+    Route::post('mobil', [MobilController::class, 'store'])->name('mobil.store');
+    Route::post('mobil/{mobil}', [MobilController::class, 'update'])->name('mobil.update');
     Route::get('users', fn () => view('users.index'))->name('users');
     Route::get('/admin/laporan-transaksi', App\Livewire\Admin\LaporanTransaksi::class)
         ->name('admin.laporan');
